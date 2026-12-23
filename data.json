@@ -42,7 +42,7 @@
     {
       "company": "Bilipatra",
       "location": "Surat, India",
-      "role": "JavaScript Developer",
+      "role": "Software Developer",
       "date": "Dec 2025 - Present",
       "bullets": [
         "Architected a multi-tenant B2B SaaS platform serving isolated workspaces, leveraging Next.js 16 App Router, React 19, and React Compiler for optimal server-side rendering and build-time optimization.",

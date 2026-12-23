@@ -1,0 +1,5 @@
+---
+globs: data.json
+alwaysApply: false
+---
+Read `docs/ai/rules/data.md`.
