@@ -105,6 +105,11 @@
   ],
   "projects": [
     {
+      "name": "Call Sync App",
+      "meta": "React Native, Firebase Cloud Messaging, GitHub Actions, hot-updater",
+      "desc": "Migrated an Android call-sync app from Kotlin to React Native to sync phone call records to a CRM server for lead disposition. Calls are initiated over a socket connection, with a Firebase Cloud Messaging fallback when that connection is unavailable. Set up app signing, automated releases and over-the-air updates."
+    },
+    {
       "name": "Asset Management App",
       "meta": "React Native, TypeScript, TanStack Query, MMKV",
       "desc": "Built a React Native app for iOS and Android to assign, return and transfer company assets between users by scanning QR tags generated on the web and linked to registered assets, with full asset history for admins. Used React Native Vision Camera for scanning, and Axios interceptors with MMKV for fast, secure token handling."

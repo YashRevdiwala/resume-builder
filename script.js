@@ -1065,6 +1065,13 @@ function getFallbackData() {
     ],
     projects: [
       {
+        name: "Call Sync App",
+        meta:
+          "React Native, Firebase Cloud Messaging, GitHub Actions, hot-updater",
+        desc:
+          "Migrated an Android call-sync app from Kotlin to React Native to sync phone call records to a CRM server for lead disposition. Calls are initiated over a socket connection, with a Firebase Cloud Messaging fallback when that connection is unavailable. Set up app signing, automated releases and over-the-air updates.",
+      },
+      {
         name: "Asset Management App",
         meta: "React Native, TypeScript, TanStack Query, MMKV",
         desc:
