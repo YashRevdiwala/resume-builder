@@ -1,6 +1,13 @@
 let resumeData = null
 let defaultData = null // Store loaded default to reset to if needed
 
+const DEFAULT_PROFILE = {
+  name: "Yash Revdiwala",
+  email: "yash.yr.2493@gmail.com",
+  phone: "+919016365650",
+  role: "Software Developer",
+}
+
 document.addEventListener("DOMContentLoaded", async () => {
   try {
     let response
@@ -189,7 +196,7 @@ function renderOpenSource(osData) {
 function renderSummary(expData) {
   if (!expData || expData.length === 0) {
     document.getElementById("summary-container").innerHTML =
-      "Full Stack Developer specializing in building modern web and mobile applications."
+      "Mobile App Developer and Software Developer building mobile and web applications."
     return
   }
 
@@ -246,10 +253,9 @@ function renderSummary(expData) {
     if (totalYears < 1) totalYears = 1
   }
 
-  const name = resumeData.header.name || "Samarth Sheth"
-  const title = resumeData.header.title || "Full Stack JavaScript Developer"
+  const title = resumeData.header.title || DEFAULT_PROFILE.role
   document.getElementById("summary-container").innerHTML = `
-    Highly motivated <strong>${title}</strong> with over <strong>${totalYears}+ years</strong> of experience designing and engineering responsive full-stack applications, scalable SaaS systems, enterprise-grade Order Management Systems (OMS), and high-performance CRMs. Proficient in TypeScript, React, Next.js, React Native, Node.js, and popular database technologies. Recognized for streamlining development pipelines, accelerating product releases, and delivering seamless user experiences across web and mobile platforms.
+    <strong>${title}</strong> building React Native mobile apps, with <strong>${totalYears}+ years</strong> of software development experience across CRM, order management, HRMS and e-commerce systems. Works in TypeScript, React Native, React, Next.js and Node.js, covering Android releases, over-the-air updates, APIs, databases and DevOps.
   `
 }
 
@@ -726,7 +732,7 @@ function copyEmail() {
   const email =
     resumeData && resumeData.header && resumeData.header.email
       ? resumeData.header.email
-      : "samarth.sheth.29@gmail.com"
+      : DEFAULT_PROFILE.email
   navigator.clipboard
     .writeText(email)
     .then(() => alert(`Email (${email}) copied to clipboard!`))
@@ -736,15 +742,15 @@ function writeEmail() {
   const email =
     resumeData && resumeData.header && resumeData.header.email
       ? resumeData.header.email
-      : "samarth.sheth.29@gmail.com"
+      : DEFAULT_PROFILE.email
   const title =
     resumeData && resumeData.header && resumeData.header.title
       ? resumeData.header.title
-      : "Full Stack JavaScript Developer"
+      : DEFAULT_PROFILE.role
   const name =
     resumeData && resumeData.header && resumeData.header.name
       ? resumeData.header.name
-      : "Samarth"
+      : DEFAULT_PROFILE.name
 
   const subject = encodeURIComponent(`Job Opportunity - ${title}`)
   const body = encodeURIComponent(
@@ -757,7 +763,7 @@ function callNow() {
   const phone =
     resumeData && resumeData.header && resumeData.header.phone
       ? resumeData.header.phone.replace(/\s+/g, "")
-      : "+919537685650"
+      : DEFAULT_PROFILE.phone
   window.location.href = `tel:${phone}`
 }
 
@@ -777,10 +783,9 @@ function setPrintTitle() {
     "NOV",
     "DEC",
   ]
-  const name =
-    resumeData && resumeData.header && resumeData.header.name
-      ? resumeData.header.name.toUpperCase().replace(/\s+/g, "_")
-      : "SAMARTH_SHETH"
+  const name = (resumeData?.header?.name || DEFAULT_PROFILE.name)
+    .toUpperCase()
+    .replace(/\s+/g, "_")
   document.title = `${name}_${String(d.getDate()).padStart(2, "0")}_${m[d.getMonth()]}_${d.getFullYear()}`
 }
 
@@ -953,7 +958,7 @@ function getFallbackData() {
   return {
     header: {
       name: "Yash Revdiwala",
-      title: "Software Development Engineer",
+      title: "Mobile App Developer & Software Developer",
       phone: "+91 90163 65650",
       email: "yash.yr.2493@gmail.com",
       location: "Surat, Gujarat, India",
@@ -962,47 +967,54 @@ function getFallbackData() {
     },
     skills: [
       {
-        label: "Languages & Runtimes",
-        values: "Node.js, TypeScript, JavaScript (ES6+), PHP",
+        label: "Mobile",
+        values:
+          "React Native, Expo, Android, iOS, React Navigation, Reanimated, Android App Signing, OTA Updates (hot-updater), Firebase Cloud Messaging (FCM)",
       },
       {
-        label: "Frameworks & Libraries",
+        label: "Languages",
+        values: "TypeScript, JavaScript (ES6+), HTML5, CSS3",
+      },
+      {
+        label: "Frameworks",
+        values: "React, Next.js, Hono, Express.js, Tailwind",
+      },
+      {
+        label: "Libraries & State",
+        values: "React Query, Redux/Zustand, Axios",
+      },
+      {
+        label: "Backend & APIs",
         values:
-          "Next.js 16, React 19, React Native, Hono, Express.js, Socket.IO, BullMQ, FFmpeg",
+          "Node.js, REST APIs, WebSockets, JWT Authentication, Better Auth, BullMQ",
       },
       {
         label: "Databases & ORMs",
-        values:
-          "PostgreSQL, MySQL, Redis, MongoDB, Drizzle ORM, Prisma ORM, Sequelize",
+        values: "PostgreSQL, MySQL, MongoDB, Redis, Prisma, Drizzle",
       },
       {
-        label: "Frontend & State",
+        label: "Infrastructure & Tools",
         values:
-          "TanStack React Query, Zustand, Tailwind CSS v4, shadcn/ui, Redux, React Navigation",
-      },
-      {
-        label: "Infrastructure & DevOps",
-        values: "AWS (EC2, S3), Docker, Nginx, Git, GitHub, Vercel, Netlify",
-      },
-      {
-        label: "API & Architecture",
-        values:
-          "RESTful APIs, WebSockets, JWT Authentication, RBAC, Background Workers, System Design",
+          "Docker, Traefik, Nginx, PM2, AWS EC2, Vercel, GitHub Actions, Git",
       },
     ],
     experience: [
       {
         company: "Bilipatra",
         location: "Surat, India",
-        role: "JavaScript Developer",
+        role: "Software Developer",
         date: "Dec 2025 - Present",
         bullets: [
-          "Architected a multi-tenant B2B SaaS platform serving isolated workspaces, leveraging Next.js 16 App Router, React 19, and React Compiler for optimal server-side rendering and build-time optimization.",
-          "Engineered an enterprise-grade RBAC engine eliminating client-server permission drift, implementing custom hooks synchronized with Zustand and Better Auth for instant UI state reflection.",
-          "Streamlined checkout cycles by 30%, building high-performance e-commerce logic for real-time cart calculations, dynamic tiered promo and discount engines, SKU inventory reservation, and refund lifecycles.",
-          "Engineered an asynchronous order processing pipeline using Hono, BullMQ, and Redis, orchestrating multi-stage queues for order validation, payment webhooks, and notifications with automated retries.",
-          "Reduced latency on high-density catalog views by 40%, implementing server-side paginated TanStack Data Tables supporting multi-column sorting and custom faceted filtering.",
-          "Engineered real-time order state propagation using WebSocket (Socket.IO), enabling sub-second live tracking updates to clients and reducing customer support response time by around 30%.",
+          "Migrated a call-sync app from Kotlin to React Native; it syncs call records to the CRM for lead disposition and uses FCM to initiate calls when its socket connection to the backend is unavailable.",
+          "Built a React Native asset management app to assign, return and transfer company assets using QR tags, with full asset history for admins.",
+          "Set up Android app signing, GitHub Actions release workflows and over-the-air updates with hot-updater.",
+          "Architected a multi-tenant Hono and TypeScript API designed to consolidate legacy CRM and order-online backends.",
+          "Designed order and inventory schemas and built a queued order-validation engine with per-organization locking for order updates.",
+          "Built tier-based lead distribution with hot-lead caps and a React config UI, call and message timelines, and segmented CSV exports of up to 100k records.",
+          "Shipped payroll and HR features: effective-dated salary configs, payroll revisions, payslip generation, holiday management and sales-target penalties.",
+          "Built a multilingual Gemini-powered WhatsApp sales agent with order confirmation flows, guardrails and live product data.",
+          "Tuned slow MySQL and PostgreSQL queries, investigated CPU spikes and memory kills, and ran eight branch CRM Docker stacks on EC2 behind Traefik.",
+          "Managed tasks and code reviews for developers working on inventory modules and role-based access control.",
         ],
       },
       {
@@ -1053,19 +1065,22 @@ function getFallbackData() {
     ],
     projects: [
       {
-        name: "Bilipatra Order Management System (OMS)",
-        meta: "Next.js 16, Hono, Node.js, BullMQ, PostgreSQL",
-        desc: "Engineered an enterprise B2B e-commerce and OMS pipeline handling dynamic cart calculations, multi-tiered discounts, organization-based RBAC, and complex SKU inventory tracking. Architected an asynchronous background queue system using Hono, BullMQ, and Redis for non-blocking order validation, robust payment webhook processing, and automated refund lifecycles.",
+        name: "Asset Management App",
+        meta: "React Native, TypeScript, TanStack Query, MMKV",
+        desc:
+          "Built a React Native app for iOS and Android to assign, return and transfer company assets between users by scanning QR tags generated on the web and linked to registered assets, with full asset history for admins. Used React Native Vision Camera for scanning, and Axios interceptors with MMKV for fast, secure token handling.",
       },
       {
-        name: "Enterprise Asset Scanner",
-        meta: "React Native, TypeScript, TanStack Query, MMKV",
-        desc: "Engineered a secure, cross-platform mobile scanner for iOS and Android using React Native, enabling real-time barcode and QR code hardware tracking via React Native Vision Camera. Optimized credential persistence and startup auth checks by implementing Axios interceptors and React Native MMKV for synchronous, near-zero-latency token reads.",
+        name: "Order Management System (OMS)",
+        meta: "Next.js 16, Hono, Node.js, BullMQ, PostgreSQL",
+        desc:
+          "Engineered an enterprise B2B e-commerce and OMS pipeline handling dynamic cart calculations, multi-tiered discounts, organization-based RBAC, and complex SKU inventory tracking. Architected an asynchronous background queue system using Hono, BullMQ, and Redis for non-blocking order validation, robust payment webhook processing, and automated refund lifecycles.",
       },
       {
         name: "Enterprise CRM Platform",
         meta: "Node.js, Express, MySQL, Redis, JWT",
-        desc: "Architected the backend for a centralized CRM utilized by sales teams, featuring JWT-based authentication with granular RBAC enforcing role-scoped access control. Designed normalized relational schemas in PostgreSQL and MySQL for CRM data, enforcing referential integrity via foreign key constraints and composite indexing strategies.",
+        desc:
+          "Architected the backend for a centralized CRM utilized by sales teams, featuring JWT-based authentication with granular RBAC enforcing role-scoped access control. Designed normalized relational schemas in PostgreSQL and MySQL for CRM data, enforcing referential integrity via foreign key constraints and composite indexing strategies.",
       },
     ],
     opensource: {

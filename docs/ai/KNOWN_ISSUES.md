@@ -10,12 +10,7 @@
 - File input is not cleared, so re-importing the same file does nothing.
 - Copy actions have no clipboard failure handling.
 
-## Stale personal data (previous owner, Samarth Sheth)
-- Fallback values in `copyEmail()`, `writeEmail()`, `callNow()`, `setPrintTitle()`, `renderSummary()`.
-- `index.html` canonical URL points to `samarth-sheth.github.io`.
-
 ## Duplication and debt
-- `data.json` and `getFallbackData()` have drifted: `skills` (7 vs 6 groups) and `experience` differ.
 - Summary paragraph is hardcoded in `renderSummary()`, not in data.
 - Name, title and experience years are repeated in `index.html` title/meta.
 - Inline styles in `index.html` and `renderOpenSource()`; print rules rely on `!important`.

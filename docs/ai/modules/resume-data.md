@@ -8,5 +8,5 @@
 
 **Gotchas**
 - Saved `resume_builder_data` overrides `data.json`; click Reset to see edits to defaults.
-- Fallback is used when fetch fails (e.g. `file://`) and currently differs (`../KNOWN_ISSUES.md`).
+- Fallback is used when fetch fails (e.g. `file://`); keep it identical to `data.json`.
 - Saved data from before a schema change lacks new keys.
